@@ -1353,3 +1353,13 @@ dialog .chooser {
     display: none;
   }
 }
+
+/* Keep the full dashboard navigation usable with the Farm tab. */
+@media (min-width: 941px) and (max-width: 1260px) {
+  #nav { gap: 14px }
+  #nav a .icon { display: none }
+}
+@media (max-width: 560px) {
+  #nav { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:0 16px }
+  #nav a { min-height:38px }
+}

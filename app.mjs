@@ -3,7 +3,7 @@ import { initHandoff, sendClip } from './handoff.mjs'
 const hosted = document.documentElement.hasAttribute('data-pages')
 const pagesStore = hosted ? await import('./pages-store.mjs') : null
 mountSwitcher()
-import { mount as sales, overview as salesSnapshot } from './sales.mjs'
+import { mount as sales, overview as salesSnapshot, farmSnapshot } from './sales.mjs'
 import { channels, styles } from './catalog.mjs'
 import { mount as healthy } from './healthy.mjs'
 import { mount as feedback } from './feedback.mjs'
@@ -17,6 +17,7 @@ const escape = (v) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   )
 const paths = {
+  farm: 'M2 11 5 5 12 2 19 5 22 11M4 10v11h16V10M8 21V11h8v10m-8-9 8 9m0-9-8 9M10 7h4',
   sales: 'M4 4v16h17M8 15l4-5 3 2 6-8M16 4h5v5',
   overview: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   posts:
@@ -63,6 +64,7 @@ const pages = {
   overview: 'Overview',
   posts: 'Posts',
   sales: 'Sales',
+  farm: 'Farm',
   feedback: 'Feedback',
   healthy: 'Healthy',
   accounts: 'Accounts',
@@ -611,6 +613,30 @@ async function prepare() {
   if (view === 'posts') refreshCTA()
   $('#job').scrollIntoView({ block: 'nearest' })
 }
+function farm() {
+  const { metrics, days } = farmSnapshot(data.posted)
+  const { sales, social, period } = metrics
+  const fragment = sales || social.length ? '#metrics=' + encodeURIComponent(JSON.stringify(metrics)) : ''
+  const url = 'http://127.0.0.1:47329/?company=backlot' + (fragment.length < 3500 ? fragment : '')
+  const usd = sales?.revenue.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
+  const coverage = days === null ? 'Check the sales log in this browser.' :
+    days ? days + ' of 7 days logged. Only matching weekdays are compared.' : 'No sales totals logged for these dates.'
+  const posts = social.map((s) => s.platform + ' · ' + s.value).join(' &nbsp; / &nbsp; ')
+  main.innerHTML =
+    top('Farm', `<a class="btn primary" href="${url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Open Farm ${icon('up')}</a>`) +
+    `<p class="overview-text">Jack leads the Backlot team on this Mac. Ask Marketing about posts or the Analyst about orders and revenue.</p>
+    <div class="sales-head between"><h2>Backlot · ${period}</h2></div>
+    <div class="stats">
+      <div class="panel"><strong>${usd ?? '—'}</strong>Revenue · USD</div>
+      <div class="panel"><strong>${sales?.count ?? '—'}</strong>Orders</div>
+      <div class="panel"><strong>${social.length ? social.reduce((n, s) => n + s.value, 0) : '—'}</strong>Confirmed posts</div>
+    </div>
+    <section class="panel accounts"><h2>What goes to Farm</h2>
+      <p class="overview-text">${coverage}</p>
+      <p class="overview-text">${posts || 'No posts marked as published for these dates.'}</p>
+      <p class="muted">${fragment ? 'Only these totals and available totals for the preceding seven days go to Farm.' : 'Open Farm without metrics or log recent sales and published posts first.'} Daily rows and handles stay here.</p>
+    </section>`
+}
 function overview() {
   const month = salesSnapshot()
   const history = Object.entries(data.posted).sort((a, b) => b[1].localeCompare(a[1]))
@@ -671,7 +697,7 @@ function render() {
   } else if (view === 'feedback' || view === 'healthy') {
     main.replaceChildren()
     dispose = (view === 'healthy' ? healthy : feedback)(main)
-  } else ({ overview, posts, accounts })[view]()
+  } else ({ overview, posts, accounts, farm })[view]()
   scrollTo(0, 0)
 }
 try {

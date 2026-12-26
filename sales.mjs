@@ -548,3 +548,50 @@ export function mount(root) {
     dialog.close()
   }
 }
+
+// Send only the totals recorded here. Never include daily rows, IDs, handles or media.
+export function farmSnapshot(posted, now = new Date()) {
+  const day = (date) => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / DAY
+  const end = day(now)
+  const metrics = {
+    company: 'backlot',
+    asOf: now.toISOString(),
+    source: 'Backlot · daily sales log and confirmed posts',
+    period: dateKey(end - 6) + ' – ' + dateKey(end) + ' (local)',
+    social: [],
+  }
+  let rows
+  try {
+    rows = read().state.rows
+  } catch {
+    // If browser storage is unavailable, keep the posts handoff usable.
+  }
+  const current = totals(rows || [], end - 6, end)
+  if (current.days) {
+    const sales = { count: current.orders, revenue: current.revenue / 100, currency: 'USD' }
+    // Compare only when both weeks cover exactly the same logged weekdays.
+    const prior = totals(rows, end - 13, end - 7)
+    const dates = new Set(rows.map((r) => dayNo(r.date)))
+    const matched = Array.from({ length: 7 }, (_, i) => end - i)
+      .every((date) => dates.has(date) === dates.has(date - 7))
+    if (matched) {
+      sales.previousCount = prior.orders
+      sales.previousRevenue = prior.revenue / 100
+    }
+    metrics.sales = sales
+    metrics.source += ' · ' + current.days + '/7 sales days logged'
+  }
+  const platforms = { instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok' }
+  for (const [key, platform] of Object.entries(platforms)) {
+    let value = 0, previous = 0
+    for (const [id, stamp] of Object.entries(posted || {})) {
+      const time = Date.parse(stamp)
+      if (id.split(':')[1] !== key || !Number.isFinite(time) || time > now.getTime()) continue
+      const age = end - day(new Date(time))
+      if (age < 7) value++
+      else if (age < 14) previous++
+    }
+    if (value) metrics.social.push({ platform, metric: 'Published posts', value, ...(previous ? { previous } : {}) })
+  }
+  return { metrics, days: rows ? current.days : null }
+}
