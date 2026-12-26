@@ -1,0 +1,445 @@
+.sales {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.sales .s-head {
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.sales .s-status:not(:empty) {
+  font-size: 14px;
+  color: var(--mint);
+  margin-bottom: 18px;
+}
+.sales .s-head small {
+  display: block;
+  margin-top: 4px;
+}
+.sales .s-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.sales .s-totals button {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  text-align: left;
+  padding: clamp(15px, 1.8vw, 24px);
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.sales .s-totals button strong,
+.sales .s-summary strong,
+.sales .s-goal strong {
+  font:
+    400 clamp(28px, 3.1vw, 44px)/1.16 Anton,
+    Impact,
+    sans-serif;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.sales .s-totals button:hover {
+  background: var(--raised);
+}
+.sales .s-totals button[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: #202f21;
+}
+.sales .s-totals button[aria-pressed='true'] span {
+  color: var(--gold);
+}
+.sales .s-totals button[aria-pressed='true'] span::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  vertical-align: middle;
+  background: var(--gold);
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.sales .s-block {
+  padding: clamp(18px, 2.2vw, 30px);
+  margin-top: 20px;
+}
+.sales .s-trend {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.74fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 52px);
+}
+.sales .s-summary {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.sales .s-summary strong {
+  display: block;
+  font-size: clamp(34px, 4.4vw, 63px);
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+}
+.sales .s-summary p {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 34ch;
+}
+.sales .s-pyramid {
+  display: grid;
+  grid-auto-rows: minmax(53px, 1fr);
+  gap: 6px;
+}
+.sales .s-tier {
+  display: grid;
+  grid-template-columns: minmax(96px, 1fr) minmax(120px, 2.2fr) minmax(90px, 1fr) minmax(68px, 0.72fr);
+  gap: 14px;
+  align-items: center;
+  font-weight: 650;
+}
+.sales .s-tier:not(:first-child) {
+  color: var(--muted);
+}
+.sales .s-tier svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  max-height: 86px;
+}
+.sales .s-tier strong,
+.sales .s-tier b {
+  text-align: right;
+}
+.sales .s-tier strong {
+  font-size: clamp(15px, 1.4vw, 18px);
+}
+.sales .s-tier small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+}
+.sales .s-tier b {
+  font-size: 14px;
+  justify-self: end;
+}
+.sales [data-tone='missing'] .s-change {
+  color: var(--muted);
+}
+.sales [data-tone='up'] .s-change {
+  color: var(--mint);
+}
+.sales [data-tone='down'] .s-change,
+.sales .s-loss,
+.sales .s-goal strong.s-loss {
+  color: #ffab97;
+}
+.sales .s-foot {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 19px;
+}
+.sales .s-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.sales .s-empty p {
+  color: var(--muted);
+  max-width: 66ch;
+}
+.sales .s-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(30px, 6vw, 80px);
+}
+.sales .s-goal {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+.sales .s-goal > div {
+  display: grid;
+  gap: 5px;
+}
+.sales .s-goal strong {
+  text-align: right;
+  color: var(--gold);
+  min-width: 0;
+}
+.sales .s-goal > small {
+  text-align: right;
+}
+.sales .s-goal strong,
+.sales .s-goal > small {
+  max-width: 28vw;
+}
+.sales progress {
+  display: block;
+  width: 100%;
+  grid-column: 1/-1;
+  appearance: none;
+  overflow: hidden;
+  border: 0;
+  accent-color: var(--gold);
+  height: 10px;
+  border-radius: 8px;
+  background: var(--raised);
+  margin: 8px 0;
+}
+.sales progress::-webkit-progress-bar {
+  background: var(--raised);
+}
+.sales progress::-webkit-progress-value {
+  background: var(--gold);
+  border-radius: 8px;
+}
+.sales progress::-moz-progress-bar {
+  background: var(--gold);
+  border-radius: 8px;
+}
+.sales .s-split {
+  margin-top: 16px;
+  color: var(--muted);
+}
+.sales .s-split summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 4px 0;
+  color: var(--ink);
+}
+.sales .s-week {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: 1fr 1.5fr minmax(75px, 0.4fr);
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.sales .s-week :not(:first-child) {
+  text-align: right;
+}
+.sales .s-current {
+  color: var(--gold);
+}
+.sales table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.sales td,
+.sales th {
+  text-align: right;
+  font-size: 14px;
+  padding: 10px 0 10px 12px;
+}
+.sales th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.sales thead th {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.sales tbody tr {
+  border-top: 1px solid var(--line);
+}
+.sales tbody button {
+  font-weight: 700;
+  color: var(--mint);
+  min-height: 36px;
+  min-width: 44px;
+}
+.sales tbody button:hover,
+.sales dialog .s-loss:hover {
+  color: var(--gold);
+}
+.sales .s-pages {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.sales dialog .s-loss:empty {
+  display: none;
+}
+.sales dialog button.s-loss {
+  min-height: 40px;
+  margin-right: auto;
+  font-size: 14px;
+  font-weight: 650;
+}
+.sales dialog label {
+  min-width: 0;
+}
+.sales dialog form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.sales dialog input[type='date'] {
+  max-width: 100%;
+  appearance: none;
+}
+@media (max-width: 940px) {
+  .sales .s-trend {
+    grid-template-columns: 1fr;
+  }
+  .sales .s-summary {
+    grid-template-columns: auto 1fr;
+    gap: 2px 16px;
+  }
+  .sales .s-summary strong {
+    grid-row: span 2;
+    align-self: center;
+    max-width: 40vw;
+  }
+  .sales .s-summary p {
+    max-width: none;
+  }
+  .sales .s-tier {
+    gap: 10px;
+  }
+}
+@media (max-width: 710px) {
+  .sales .s-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .sales .s-goal strong,
+  .sales .s-goal > small {
+    max-width: 40vw;
+  }
+  .sales .s-goal + .s-goal {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .sales .s-head .styles {
+    display: flex;
+  }
+  .sales .s-totals {
+    gap: 7px;
+  }
+  .sales .s-totals button {
+    font-size: 13px;
+    padding: 12px 10px;
+    border-radius: 12px;
+  }
+  .sales .s-totals button strong {
+    font-size: clamp(19px, 4.8vw, 27px);
+  }
+  .sales .s-totals button[aria-pressed='true'] span::before {
+    display: none;
+  }
+  .sales .s-block {
+    margin-top: 14px;
+    padding: 18px 14px;
+  }
+  .sales .s-pyramid {
+    grid-auto-rows: minmax(50px, 1fr);
+    gap: 2px;
+  }
+  .sales .s-tier {
+    grid-template-columns: 1fr 1.45fr 1fr;
+    gap: 0 6px;
+    font-size: 13px;
+  }
+  .sales .s-tier > span,
+  .sales .s-tier svg {
+    grid-row: span 2;
+  }
+  .sales .s-tier > strong {
+    align-self: end;
+    font-size: 14px;
+  }
+  .sales .s-tier b {
+    align-self: start;
+    font-size: 13px;
+  }
+  .sales .s-tier svg {
+    max-height: 52px;
+  }
+  .sales .s-summary p {
+    font-size: 13px;
+  }
+  .sales .s-summary strong {
+    max-width: 34vw;
+    font-size: clamp(26px, 6vw, 36px);
+  }
+  .sales .s-week {
+    grid-template-columns: 1fr 1.4fr minmax(42px, 0.6fr);
+    gap: 7px;
+    font-size: 13px;
+  }
+  .sales table,
+  .sales tbody {
+    display: block;
+  }
+  .sales thead {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  .sales tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px 0;
+    align-items: center;
+  }
+  .sales td,
+  .sales th {
+    text-align: left;
+    padding: 0;
+    font-size: 14px;
+  }
+  .sales tbody th {
+    grid-column: 1/3;
+  }
+  .sales tbody td:last-child {
+    grid-row: 1;
+    grid-column: 3;
+    text-align: right;
+  }
+  .sales tbody td[data-name] {
+    align-self: start;
+  }
+  .sales tbody td[data-name]::before {
+    content: attr(data-name);
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .sales .s-pages {
+    justify-content: space-between;
+  }
+}
+@media (max-width: 395px) {
+  .sales .s-tier {
+    font-size: 12px;
+    grid-template-columns: 0.9fr 1.15fr 1fr;
+  }
+  .sales .s-summary {
+    grid-template-columns: 1fr;
+  }
+  .sales .s-summary strong {
+    max-width: 100%;
+  }
+  .sales .s-goal > span,
+  .sales .s-goal > small {
+    grid-column: 1/-1;
+    text-align: left;
+    max-width: 100%;
+  }
+  .sales dialog {
+    padding: 18px;
+  }
+  .sales .s-pages .btn {
+    padding: 8px;
+  }
+}
