@@ -614,28 +614,42 @@ async function prepare() {
   $('#job').scrollIntoView({ block: 'nearest' })
 }
 function farm() {
-  const { metrics, days } = farmSnapshot(data.posted)
-  const { sales, social, period } = metrics
-  const fragment = sales || social.length ? '#metrics=' + encodeURIComponent(JSON.stringify(metrics)) : ''
-  const url = 'https://dashboard-farm-wille.gabriel-erikss137086.chatgpt.site/?company=backlot' + (fragment.length < 3500 ? fragment : '')
-  const usd = sales?.revenue.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
-  const coverage = days === null ? 'Check the sales log in this browser.' :
-    days ? days + ' of 7 days logged. Only matching weekdays are compared.' : 'No sales totals logged for these dates.'
-  const posts = social.map((s) => s.platform + ' · ' + s.value).join(' &nbsp; / &nbsp; ')
-  main.innerHTML =
-    top('Farm', `<a class="btn primary" href="${url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Open Farm ${icon('up')}</a>`) +
-    `<p class="overview-text">Jack leads the Backlot team in Farm. Ask Marketing about posts or the Analyst about orders and revenue.</p>
-    <div class="sales-head between"><h2>Backlot · ${period}</h2></div>
-    <div class="stats">
-      <div class="panel"><strong>${usd ?? '—'}</strong>Revenue · USD</div>
-      <div class="panel"><strong>${sales?.count ?? '—'}</strong>Orders</div>
-      <div class="panel"><strong>${social.length ? social.reduce((n, s) => n + s.value, 0) : '—'}</strong>Confirmed posts</div>
-    </div>
-    <section class="panel accounts"><h2>What goes to Farm</h2>
-      <p class="overview-text">${coverage}</p>
-      <p class="overview-text">${posts || 'No posts marked as published for these dates.'}</p>
-      <p class="muted">${fragment ? 'Only these totals and available totals for the preceding seven days go to Farm.' : 'Open Farm without metrics or log recent sales and published posts first.'} Daily rows and handles stay here.</p>
-    </section>`
+  const origin = 'https://shredbound-dashboard.gabriel-erikss137086.chatgpt.site'
+  if (!main.querySelector('iframe.farm-chat')) {
+    main.innerHTML = `<iframe class="farm-chat" title="Backlot Farm" referrerpolicy="no-referrer"></iframe>
+      <details class="farm-summary"><summary>Backlot totals</summary><div></div></details>`
+  }
+  const frame = main.querySelector('iframe.farm-chat')
+  const totals = main.querySelector('.farm-summary div')
+  function refresh() {
+    const { metrics, days } = farmSnapshot(data.posted)
+    const { sales, social, period } = metrics
+    const fragment = sales || social.length ? '#metrics=' + encodeURIComponent(JSON.stringify(metrics)) : ''
+    const share = fragment && fragment.length < 3500
+    if (!frame.hasAttribute('src')) {
+      frame.src = origin + '/farm/?company=backlot' + (share ? fragment : '')
+    } else if (share) {
+      frame.contentWindow.postMessage({ type: 'farm-metrics', data: metrics }, origin)
+    }
+    const usd = sales?.revenue.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
+    const coverage = days === null ? 'Check the sales log in this browser.' :
+      days ? days + ' of 7 days logged. Only matching weekdays are compared.' : 'No sales totals logged for these dates.'
+    const posts = social.map((s) => s.platform + ' · ' + s.value).join(' &nbsp; / &nbsp; ')
+    totals.innerHTML = `<div class="sales-head between"><h2>Backlot · ${period}</h2></div>
+      <div class="stats">
+        <div class="panel"><strong>${usd ?? '—'}</strong>Revenue · USD</div>
+        <div class="panel"><strong>${sales?.count ?? '—'}</strong>Orders</div>
+        <div class="panel"><strong>${social.length ? social.reduce((n, s) => n + s.value, 0) : '—'}</strong>Confirmed posts</div>
+      </div>
+      <section class="panel accounts">
+        <p class="overview-text">${coverage}</p>
+        <p class="overview-text">${posts || 'No posts marked as published for these dates.'}</p>
+        <p class="muted">${share ? 'Farm receives these totals and available comparisons for the previous week.' : 'No totals sent to Farm.'} Daily rows and handles stay here.</p>
+      </section>`
+  }
+  refresh()
+  window.addEventListener('focus', refresh)
+  dispose = () => window.removeEventListener('focus', refresh)
 }
 function overview() {
   const month = salesSnapshot()

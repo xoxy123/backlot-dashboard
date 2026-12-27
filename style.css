@@ -1363,3 +1363,22 @@ dialog .chooser {
   #nav { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:0 16px }
   #nav a { min-height:38px }
 }
+
+main.wrap:has(.farm-chat) {
+  padding-block: 16px;
+}
+.farm-chat {
+  display: block;
+  width: 100%;
+  height: max(490px, calc(100dvh - 158px));
+  border: 0;
+  border-radius: 16px;
+}
+.farm-summary summary {
+  cursor: pointer;
+  padding-block: 12px;
+  color: var(--muted);
+}
+@media (max-width: 940px) {
+  .farm-chat { height: max(460px, calc(100dvh - 222px)) }
+}
