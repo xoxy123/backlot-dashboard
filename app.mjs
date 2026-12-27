@@ -617,14 +617,14 @@ function farm() {
   const { metrics, days } = farmSnapshot(data.posted)
   const { sales, social, period } = metrics
   const fragment = sales || social.length ? '#metrics=' + encodeURIComponent(JSON.stringify(metrics)) : ''
-  const url = 'http://127.0.0.1:47329/?company=backlot' + (fragment.length < 3500 ? fragment : '')
+  const url = 'https://dashboard-farm-wille.gabriel-erikss137086.chatgpt.site/?company=backlot' + (fragment.length < 3500 ? fragment : '')
   const usd = sales?.revenue.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
   const coverage = days === null ? 'Check the sales log in this browser.' :
     days ? days + ' of 7 days logged. Only matching weekdays are compared.' : 'No sales totals logged for these dates.'
   const posts = social.map((s) => s.platform + ' · ' + s.value).join(' &nbsp; / &nbsp; ')
   main.innerHTML =
     top('Farm', `<a class="btn primary" href="${url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Open Farm ${icon('up')}</a>`) +
-    `<p class="overview-text">Jack leads the Backlot team on this Mac. Ask Marketing about posts or the Analyst about orders and revenue.</p>
+    `<p class="overview-text">Jack leads the Backlot team in Farm. Ask Marketing about posts or the Analyst about orders and revenue.</p>
     <div class="sales-head between"><h2>Backlot · ${period}</h2></div>
     <div class="stats">
       <div class="panel"><strong>${usd ?? '—'}</strong>Revenue · USD</div>
